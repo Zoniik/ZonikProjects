@@ -1,36 +1,44 @@
-// TOGGLE
+// ===== TOGGLE DARK/LIGHT =====
 const toggle = document.getElementById("toggle");
-toggle.onclick = () => {
-  document.body.classList.toggle("dark");
-};
 
-// NAVBAR SCROLL
-window.addEventListener("scroll", () => {
-  const nav = document.querySelector(".navbar");
-  nav.classList.toggle("scrolled", window.scrollY > 20);
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
 });
 
-// SECCIONES DINÁMICAS
-const sections = document.querySelectorAll(".section");
+// ===== NAVBAR SCROLL =====
+const navbar = document.querySelector(".navbar");
 
 window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 30);
+});
+
+// ===== SECCIONES ANIMADAS =====
+const sections = document.querySelectorAll(".section");
+
+function reveal() {
   sections.forEach(sec => {
     const top = sec.getBoundingClientRect().top;
-    if (top < window.innerHeight - 100) {
+    if (top < window.innerHeight - 120) {
       sec.classList.add("visible");
     }
   });
-});
+}
 
-// PARALLAX
+window.addEventListener("scroll", reveal);
+window.addEventListener("load", reveal);
+
+// ===== PARALLAX =====
+const parallax = document.querySelector(".parallax");
+
 window.addEventListener("scroll", () => {
-  const p = document.querySelector(".parallax");
-  p.style.transform = "translateY(" + window.scrollY * 0.3 + "px)";
+  parallax.style.transform = "translateY(" + window.scrollY * 0.25 + "px)";
 });
 
-// CURSOR
+// ===== CURSOR =====
 const cursor = document.querySelector(".cursor");
-document.addEventListener("mousemove", (e) => {
+
+document.addEventListener("mousemove", e => {
   cursor.style.left = e.clientX + "px";
   cursor.style.top = e.clientY + "px";
 });
